@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .masthead {
-  overflow: hidden;
+  overflow: visible;
   position: fixed;
   top: 0;
   width: 100%;
@@ -55,4 +55,49 @@
     padding-right: 2em;
     font-weight: 700;
   }
+}
+
+.nav-dropdown {
+  position: relative;
+
+  summary {
+    display: block;
+    margin-left: 1rem;
+    padding: 0.5rem 0;
+    color: $masthead-link-color;
+    cursor: pointer;
+
+    &::-webkit-details-marker { display: none; }
+    &::after { content: " ▾"; }
+    &:hover { color: $masthead-link-color-hover; }
+  }
+
+  &[open] summary::after { content: " ▴"; }
+
+  &__links {
+    width: 17rem;
+    max-width: calc(100vw - 4rem);
+    white-space: normal;
+  }
+}
+
+.greedy-nav .visible-links .nav-dropdown__links {
+  position: absolute;
+  right: 0;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  box-shadow: 0 3px 10px rgba(#000, 0.15);
+
+  a {
+    margin: 0;
+    padding: 10px 20px;
+    font-size: $type-size-5;
+  }
+}
+
+.greedy-nav .hidden-links .nav-dropdown summary {
+  margin: 0;
+  padding: 10px 20px;
+  font-size: $type-size-5;
 }

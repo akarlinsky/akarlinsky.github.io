@@ -8,12 +8,20 @@
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
           {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
+            <li class="masthead__menu-item">
+              {% if link.children %}
+                <details class="nav-dropdown">
+                  <summary>{{ link.title | escape }}</summary>
+                  <div class="nav-dropdown__links">
+                    {% for child in link.children %}
+                      <a href="{{ child.url | relative_url }}">{{ child.title | escape }}</a>
+                    {% endfor %}
+                  </div>
+                </details>
               {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+                <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
+              {% endif %}
+            </li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>
@@ -21,3 +29,19 @@
     </div>
   </div>
 </div>
+<script>
+  document.querySelectorAll('#site-nav .nav-dropdown').forEach(function (dropdown) {
+    document.addEventListener('click', function (event) {
+      if (!dropdown.contains(event.target)) dropdown.open = false;
+    });
+    dropdown.addEventListener('focusout', function (event) {
+      if (!dropdown.contains(event.relatedTarget)) dropdown.open = false;
+    });
+    dropdown.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && dropdown.open) {
+        dropdown.open = false;
+        dropdown.querySelector('summary').focus();
+      }
+    });
+  });
+</script>
