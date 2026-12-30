@@ -8,6 +8,7 @@ I have reviewed manuscripts for:
 [*Communications Medicine*](https://www.nature.com/commsmed/),
 [*Demographic Research*](https://www.demographic-research.org/),
 [*Economic Quarterly*](https://www.jstor.org/journal/econquar),
+[*Epidemiology and Infection*](https://www.cambridge.org/core/journals/epidemiology-and-infection),
 [*European Journal of Epidemiology*](https://link.springer.com/journal/10654),
 [*Health Security*](https://www.liebertpub.com/loi/hs),
 [*International Journal of Epidemiology*](https://academic.oup.com/ije),
