@@ -1,0 +1,60 @@
+---
+layout: default
+title: "Religious Transitions in Israel"
+permalink: /transitions/
+---
+
+<main id="main" style="padding-top: 75px; max-width: 1380px;">
+  <iframe id="transitions" title="Religious Transitions in Israel"
+          src="{{ '/_pages/transitions_public.html' | relative_url }}"
+          style="display: block; width: 100%; height: 100vh; border: 0;"></iframe>
+</main>
+
+<!-- Keep presentation changes here so a new standalone export can replace the app. -->
+<template id="transitions-theme">
+  <style>
+    body {
+      background: white;
+      font-family: var(--site-font);
+      color: var(--site-text);
+      --muted: #59636b;
+      --accent: #24577b;
+    }
+    main { display: flow-root; width: 100%; padding: 0 0 1rem; }
+    h1 { font-size: clamp(24px, 2.3vw, 34px); letter-spacing: normal; }
+    h2 { font-size: 1.25em; letter-spacing: normal; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1em; }
+    .card { border-color: #ddd; border-radius: 4px; box-shadow: none; }
+    .controls { background: #f7f8f9; }
+    #language, #ci, .segment, button, #religion button { border-radius: 4px; }
+    #language button[aria-pressed=true], #ci button[aria-pressed=true],
+    .segment button[aria-pressed=true], #religion button[aria-pressed=true] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+  </style>
+</template>
+
+<script>
+  (function () {
+    const frame = document.getElementById('transitions');
+    function fitApp() {
+      const app = frame.contentDocument;
+      if (!app || !app.querySelector('main') || app.getElementById('site-theme')) return;
+      const style = document.getElementById('transitions-theme').content.querySelector('style').cloneNode(true);
+      style.id = 'site-theme';
+      const theme = getComputedStyle(document.body);
+      app.body.style.setProperty('--site-font', theme.fontFamily);
+      app.body.style.setProperty('--site-text', theme.color);
+      app.head.appendChild(style);
+      function resize() {
+        frame.style.height = Math.ceil(app.body.getBoundingClientRect().height) + 'px';
+      }
+      resize();
+      new ResizeObserver(resize).observe(app.body);
+    }
+    frame.addEventListener('load', fitApp);
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fitApp();
+  })();
+</script>

@@ -15,4 +15,4 @@ main:
   - title: "Interactive Apps"
     children:
       - title: "Religious Transitions in Israel"
-        url: /_pages/transitions_public.html
+        url: /transitions/
