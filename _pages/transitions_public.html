@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מעברים בין מגזרים דתיים בישראל לפי הסקר החברתי</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172941;font:16px Arial,sans-serif;line-height:1.45;--muted:#52677e;--accent:#195cb1}
+main{width:min(1340px,94%);margin:0 auto;padding:32px 0 20px}
+header,.row,footer,.controls,.head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{margin-bottom:22px}h1,h2,p,h3{margin:0}h1{font-size:clamp(26px,2.5vw,38px);letter-spacing:-1px;line-height:1.22;margin:6px 0}p,footer,small{color:var(--muted)}
+
+.card{background:white;border:1px solid #dce4ee;border-radius:17px;box-shadow:0 3px 8px #223d6205}
+.controls{padding:15px 20px;margin-bottom:18px;gap:24px;position:relative;z-index:2}
+.control{flex:1;min-width:0;position:relative}.label{display:block;font-size:14px;font-weight:bold;margin-bottom:5px}
+button{font:inherit;cursor:pointer;background:white;border:none;color:inherit;border-radius:8px}button:focus-visible,input:focus-visible,td:focus-visible{outline:3px solid #277ae4;outline-offset:2px}
+.segment{display:flex;background:#eef2f7;border-radius:10px;padding:3px}.segment button{flex:1;background:none;height:35px;font-size:15px}.segment button[aria-pressed=true]{background:#205ca9;color:white;font-weight:bold}
+.link{color:var(--accent);font-size:14px;padding:6px;font-weight:bold}.link:hover{background:#eef5ff}#reset{margin-top:22px;white-space:nowrap}
+.panels{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}section{min-width:0;padding:22px;display:flex;flex-direction:column}h2{font-size:22px;letter-spacing:-.4px}section p{font-size:14px;margin:4px 0 18px}
+table{border-spacing:5px;table-layout:fixed;width:100%;flex:1;font-size:clamp(14px,1.25vw,18px)}th{font-size:15px;text-align:center}th:first-child{text-align:right;width:21%}thead th{padding-bottom:6px}thead th:first-child{font-size:13px;color:var(--muted)}
+td{text-align:center;font-weight:bold;border-radius:9px;height:68px;direction:ltr;cursor:help;font-variant-numeric:tabular-nums}th small{display:block;font-weight:normal;font-size:12px;direction:ltr;text-align:right}
+.note{margin:14px 4px 0;font-size:13px;color:var(--muted);min-height:20px}
+#charts{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;flex:1}.plot{min-width:0;display:flex;flex-direction:column}h3{font-size:16px;text-align:center}h3 small{font-size:12px;font-weight:normal;margin-right:5px}
+.graph{position:relative;min-height:126px;flex:1;margin:23px 0 0 34px;display:flex;border-bottom:1px solid #a6b4c6}
+.tick{position:absolute;width:100%;height:1px;background:#dde4eb;left:0}.tick span{position:absolute;right:calc(100% + 5px);transform:translateY(-50%);font-size:11px;color:#60738a;direction:ltr}
+.slot{position:relative;width:25%;display:flex;align-items:end;justify-content:center;cursor:help}.bar{width:64%;max-width:50px;position:relative;border-radius:4px 4px 0 0}.bar b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:14px;direction:ltr}.slot em{position:absolute;top:calc(100% + 4px);font-style:normal;font-size:13px}
+.plot{padding-bottom:24px}.active{outline:2px solid #173c6e;outline-offset:1px}.slot.active{outline:none;background:#1a47740c}
+footer{margin:17px 4px;font-size:14px;flex-wrap:wrap}details{font-size:14px;color:var(--muted);margin:0 4px}summary{cursor:pointer;color:var(--accent);font-weight:bold}details p{margin-top:6px;max-width:920px}
+#warning{color:#974500;font-size:14px;margin:0 4px 14px}bdi{unicode-bidi:isolate}
+@media(max-width:1080px){.panels{grid-template-columns:1fr}main{max-width:800px}table{font-size:18px}.controls{gap:12px}.graph{min-height:155px}.control:first-child{flex:1.25}}
+@media(max-width:720px){main{padding:18px 0}header{display:block} .controls{display:grid;grid-template-columns:1fr 1fr;padding:12px}.control:first-child{grid-column:1/-1}#reset{margin:0;grid-column:1/-1;padding:1px}.control:nth-child(2) .pop{right:0;left:auto}.trigger{font-size:13px;padding:0 7px}section{padding:15px 10px}table{border-spacing:3px;font-size:clamp(12px,3.5vw,17px)}th,thead th:first-child{font-size:12px}th small{font-size:10px}td{height:54px}.head{gap:2px}h2{font-size:19px}#charts{grid-template-columns:1fr}.graph{min-height:145px}footer{gap:4px}h1{font-size:25px}}
+
+#religion{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+#religion button{color:#435972;font-weight:bold;background:transparent;padding:7px 17px;border:1px solid #d2deec;border-radius:24px}
+#religion button[aria-pressed=true]{background:#19385f;color:white;border-color:#19385f}
+#religion button:hover{border-color:#205ca9}
+
+html[dir=ltr] th:first-child,html[dir=ltr] th small{text-align:left}
+
+html[dir=ltr] h3 small{margin:0 0 0 6px}
+html[dir=ltr] .pop{left:auto;right:0}
+.slot em{text-align:center;line-height:1.15;padding-inline:1px;width:100%}
+.plot{padding-bottom:48px}
+th{line-height:1.25;overflow-wrap:anywhere}
+html[dir=ltr] th{font-size:clamp(12px,1.05vw,15px)}
+html[dir=ltr] .slot em{font-size:12px;overflow-wrap:anywhere;text-wrap:balance}
+@media(min-width:1081px) and (max-width:1250px){html[dir=ltr] .slot em{font-size:11px}}
+@media(max-width:720px){html[dir=ltr] .slot em{padding-inline:1px}html[dir=ltr] .plot{padding-bottom:51px}}
+html[dir=ltr] .slot{min-width:0}
+h3 small{white-space:nowrap;display:inline-block}
+@media(max-width:720px){
+html[dir=ltr] .control:nth-child(2) .pop{left:0;right:auto}
+#religion{gap:3px}#religion button{flex:1;padding:7px 2px;font-size:13px}
+html[dir=ltr] th{font-size:11px}
+html[dir=ltr] .segment button{font-size:14px}
+}
+@media(max-width:395px){html[dir=ltr] th{font-size:10px}html[dir=ltr] table{border-spacing:2px}}
+
+header{align-items:flex-start;margin-bottom:17px}
+.filters-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:15px}
+#religion{margin:0}
+.total{display:flex;gap:5px;align-items:center;font-size:16px;color:var(--muted);border-inline-start:1px solid #c7d2df;padding-inline-start:18px}
+.total b{color:#172941;font-size:18px;font-variant-numeric:tabular-nums}
+#charts{margin-top:22px}
+footer{justify-content:flex-start;gap:6px}
+#flowCard{margin-top:18px}#flowCard[hidden]{display:none}
+thead th.today{background:#eef3f8;color:#344b64;border-radius:7px;padding:6px 0;font-size:15px}
+thead th.origin{background:#eef3f8;color:#344b64;text-align:center!important;border-radius:7px;padding:6px 2px}
+thead tr:last-child th{vertical-align:middle;padding-block:6px}
+html[dir=ltr] .plot h3{font-size:15px;line-height:1.3;text-wrap:balance;min-height:2.6em}
+.node{inset-inline-start:0;padding-block:3px;padding-inline:2px;cursor:pointer}
+.node:hover,.node.active{background:#eaf1fa;color:#143f78}
+.node.active{outline:1px solid #7096bd;outline-offset:0}
+rect[data-end]{cursor:pointer}
+rect[data-end].active{outline:none;stroke:#172941;stroke-width:2;vector-effect:non-scaling-stroke}
+@media(max-width:720px){thead th.today{font-size:13px}.node{padding-block:1px}}
+#flowHead{display:flex;justify-content:space-between;align-items:center;font-size:17px;margin:20px 0 0}
+#flowHead i{font:24px Arial;color:#60758d;flex:1;text-align:center}
+table{margin-top:14px}
+#info{text-align:center}
+.flowShare{position:absolute;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+  border:1px solid #b5c3d2;border-radius:7px;padding:2px 7px;line-height:16px;
+  background:#fff;color:#152b45;font-size:14px;font-weight:bold;direction:ltr;
+  font-variant-numeric:tabular-nums;box-shadow:0 1px 3px #1729411c}
+#flow{position:relative;display:grid;grid-template-columns:clamp(110px,13%,155px) 1fr clamp(110px,13%,155px);align-items:stretch;height:408px}
+#flow svg{width:100%;height:100%;min-width:0;display:block;overflow:visible}
+.side{position:relative;min-width:0}
+.node{position:absolute;width:100%;line-height:1.18;transform:translateY(-50%);font-weight:bold;font-size:15px}
+.node span{display:block;color:var(--muted);font-weight:normal;font-size:14px;margin-top:4px;direction:ltr}
+.side:first-child .node{text-align:end;padding-inline-end:12px}
+.side:last-child .node{text-align:start;padding-inline-start:12px}
+.side:first-child .node span{text-align:right}
+.side:last-child .node span{text-align:left}
+html[dir=rtl] .side:first-child .node span{text-align:left}
+html[dir=rtl] .side:last-child .node span{text-align:right}
+.ribbon{fill-opacity:.52;cursor:pointer}
+#flow:has(.active) .ribbon{fill-opacity:.12}
+#flow .ribbon.active,#flow:has(.active) .ribbon.active{outline:none;fill-opacity:.94;stroke:#243956;stroke-width:1;vector-effect:non-scaling-stroke}
+#flowInfo{margin:0;color:#374e6a;font-size:14px;text-align:center;min-height:22px}
+@media(max-width:720px){
+header{display:flex;gap:4px;position:relative}
+header p{font-size:14px}
+.filters-top{gap:9px}
+#religion{width:100%}
+.total{border:none;padding:0 3px;font-size:14px}
+.total b{font-size:16px}
+#flow{grid-template-columns:24% 52% 24%}
+#flowHead{font-size:14px}
+.node,.node span{font-size:12px;overflow-wrap:anywhere}
+.side:first-child .node{padding-inline-end:5px}
+.side:last-child .node{padding-inline-start:5px}
+}
+
+.ciControl{flex:none}
+#ci{display:flex;gap:2px;background:#eef2f7;padding:3px;border-radius:10px;min-width:96px}
+#ci button{height:35px;flex:1;font-size:15px;padding:0 7px;background:none}
+#ci button[aria-pressed=true]{background:#205ca9;color:white;font-weight:bold}
+.panels td{position:relative}
+.panels.show-ci td{padding-bottom:13px}
+.bounds{position:absolute;top:calc(50% + 5px);left:0;width:100%;display:block;font-size:10.5px;white-space:nowrap;line-height:1.15;font-weight:400;letter-spacing:-.2px}
+.whisker{position:absolute;left:50%;transform:translateX(-50%);width:12px;border-block:1.6px solid #102439;pointer-events:none;filter:drop-shadow(0 0 1px white)}
+.whisker::before{content:"";display:block;background:#102439;width:1.6px;position:absolute;inset-block:0;left:50%;transform:translateX(-50%)}
+.slot>b{position:absolute;transform:translateX(-50%);left:50%;font-size:14px;direction:ltr;color:#102439;z-index:1;text-shadow:0 0 3px white}
+@media(max-width:1080px){.controls{gap:9px}.trigger{padding-inline:8px}.ciControl{min-width:95px}}
+@media(max-width:720px){.ciControl{display:flex;gap:8px;align-items:center;grid-column:1/-1}.ciControl .label{margin:0}#ci button{height:28px;font-size:14px}#reset{grid-column:auto;position:absolute;bottom:15px;inset-inline-end:14px}.bounds{font-size:clamp(8px,2.45vw,10px);letter-spacing:-.35px}}
+body{direction:ltr}
+html[dir=rtl] main{direction:rtl}
+/* Keep the same physical corner and button order in both directions. */
+header{position:relative;display:block;padding-left:190px}
+#language{position:absolute;top:6px;left:0;display:grid;grid-template-columns:1fr 1fr;width:168px;
+  background:#e5ebf3;border:1px solid #d5dfeb;border-radius:11px;padding:3px;gap:2px}
+#language button{background:transparent;font-size:14px;height:34px;font-weight:bold;color:#405571}
+#language button:hover{background:white}
+#language button[aria-pressed="true"]{background:#205ca9;color:white}
+@media(max-width:720px){
+  header{padding-left:0;padding-top:46px}
+  #language{top:0;width:158px}
+  #language button{height:31px}
+}
+@media(min-width:721px){
+  .controls{justify-content:flex-start;gap:32px;padding:13px 20px}
+  .control:first-child{flex:0 1 420px}
+  .ciControl{width:170px}
+  #reset{margin-inline-start:auto}
+}
+</style>
+<main>
+<header><div>
+<h1>מעברים בין מגזרים דתיים בישראל לפי הסקר החברתי</h1>
+<p>רמת הדתיות בבית בגיל 15 לעומת ההגדרה כיום · יהודים בני <bdi dir="ltr">+20</bdi></p></div>
+<div id="language" dir="ltr" role="group" aria-label="שפה">
+<button type="button" lang="en" aria-pressed="false">English</button>
+<button type="button" lang="he" dir="rtl" aria-pressed="true">עברית</button>
+</div></header>
+<div class="filters-top"><div id="religion" role="group"><button></button><button></button><button></button><button></button></div><div class="total" aria-live="polite"><span></span><b id="total" dir="ltr"></b></div></div>
+<div class="card controls">
+<div class="control"><span class="label">מין</span><div class="segment" role="group" aria-label="מין"><button>הכול</button><button>גברים</button><button>נשים</button></div></div>
+<div class="ciControl"><span class="label" id="ciLabel"></span><div id="ci" role="group"><button type="button"></button><button type="button"></button></div></div>
+<button class="link" id="reset">↺ איפוס</button></div>
+<div class="panels">
+<section class="card"><div class="head"><h2>מטריצת מעברים</h2><button class="link" id="download">הורדת CSV ↓</button></div>
+
+<table aria-label="אחוזים משוקללים לפי הבית בגיל 15 והגדרה כיום"><colgroup><col style="width:21%"></colgroup><colgroup span="4"></colgroup><thead></thead><tbody></tbody></table>
+<div class="note" id="info" aria-live="polite">אחוזים לפי שורה</div></section>
+<section class="card"><h2>תרשים התפלגות</h2>
+<div id="charts"></div></section>
+</div>
+<section id="flowCard" class="card"><h2></h2><div id="flowHead"></div><div id="flow"></div><div id="flowInfo" aria-live="polite"></div></section>
+<footer><span>מקור: אריאל קרלינסקי · נתונים: הסקר החברתי של הלשכה המרכזית לסטטיסטיקה</span><bdi id="period" dir="ltr"></bdi></footer>
+<details><summary>מתודולוגיה</summary><p id="surveyMethod"></p><p id="scope"></p><p id="suppression"></p></details>
+</main>
+
+
+
+
+
+<script>
+const data={"10":{"total":83783,"rows":[{"cells":[{"p":88.4,"bar":88.0,"ci":[87.6,89.2],"incoming":73.0,"flow":7.26},{"p":5.2,"bar":5.0,"ci":[4.7,5.8],"incoming":4.0,"flow":0.43},{"p":4.6,"bar":5.0,"ci":[4.1,5.1],"incoming":1.0,"flow":0.38},{"p":1.8,"bar":2.0,"ci":[1.5,2.2],"incoming":0.0,"flow":0.15}],"n":6687},{"cells":[{"p":5.9,"bar":6.0,"ci":[5.5,6.3],"incoming":9.0,"flow":0.92},{"p":50.8,"bar":51.0,"ci":[49.9,51.7],"incoming":71.0,"flow":7.93},{"p":34.3,"bar":34.0,"ci":[33.4,35.1],"incoming":15.0,"flow":5.35},{"p":9.1,"bar":9.0,"ci":[8.6,9.6],"incoming":3.0,"flow":1.42}],"n":13095},{"cells":[{"p":3.2,"bar":3.0,"ci":[3.0,3.4],"incoming":12.0,"flow":1.15},{"p":5.9,"bar":6.0,"ci":[5.6,6.2],"incoming":19.0,"flow":2.13},{"p":68.8,"bar":69.0,"ci":[68.3,69.4],"incoming":70.0,"flow":24.86},{"p":22.1,"bar":22.0,"ci":[21.6,22.6],"incoming":18.0,"flow":7.97}],"n":30060},{"cells":[{"p":1.6,"bar":2.0,"ci":[1.4,1.7],"incoming":6.0,"flow":0.63},{"p":1.7,"bar":2.0,"ci":[1.5,1.8],"incoming":6.0,"flow":0.67},{"p":12.4,"bar":12.0,"ci":[12.0,12.8],"incoming":14.0,"flow":4.97},{"p":84.3,"bar":84.0,"ci":[83.9,84.7],"incoming":78.0,"flow":33.79}],"n":33941}],"starts":[8.2,15.6,36.1,40.1],"ends":[10.0,11.2,35.6,43.3]},"11":{"total":40612,"rows":[{"cells":[{"p":87.9,"bar":88.0,"ci":[86.7,89.0],"incoming":71.0,"flow":7.48},{"p":5.2,"bar":5.0,"ci":[4.5,6.1],"incoming":4.0,"flow":0.44},{"p":4.6,"bar":5.0,"ci":[3.9,5.4],"incoming":1.0,"flow":0.39},{"p":2.3,"bar":2.0,"ci":[1.8,2.9],"incoming":0.0,"flow":0.19}],"n":3311},{"cells":[{"p":6.3,"bar":6.0,"ci":[5.7,7.0],"incoming":9.0,"flow":0.97},{"p":51.0,"bar":51.0,"ci":[49.7,52.3],"incoming":70.0,"flow":7.89},{"p":32.2,"bar":32.0,"ci":[31.0,33.4],"incoming":15.0,"flow":4.98},{"p":10.6,"bar":11.0,"ci":[9.8,11.4],"incoming":4.0,"flow":1.64}],"n":6305},{"cells":[{"p":3.7,"bar":4.0,"ci":[3.4,4.1],"incoming":13.0,"flow":1.34},{"p":6.3,"bar":6.0,"ci":[5.9,6.8],"incoming":20.0,"flow":2.29},{"p":67.3,"bar":67.0,"ci":[66.5,68.1],"incoming":71.0,"flow":24.32},{"p":22.7,"bar":23.0,"ci":[22.0,23.4],"incoming":19.0,"flow":8.19}],"n":14627},{"cells":[{"p":1.7,"bar":2.0,"ci":[1.5,2.0],"incoming":7.0,"flow":0.69},{"p":1.6,"bar":2.0,"ci":[1.4,1.8],"incoming":6.0,"flow":0.65},{"p":11.2,"bar":11.0,"ci":[10.8,11.8],"incoming":13.0,"flow":4.49},{"p":85.4,"bar":85.0,"ci":[84.8,86.0],"incoming":77.0,"flow":34.05}],"n":16369}],"starts":[8.5,15.5,36.1,39.9],"ends":[10.5,11.3,34.2,44.1]},"12":{"total":43171,"rows":[{"cells":[{"p":88.9,"bar":89.0,"ci":[87.8,90.0],"incoming":74.0,"flow":7.05},{"p":5.1,"bar":5.0,"ci":[4.4,6.0],"incoming":4.0,"flow":0.41},{"p":4.5,"bar":5.0,"ci":[3.8,5.3],"incoming":1.0,"flow":0.36},{"p":1.4,"bar":1.0,"ci":[1.1,1.9],"incoming":0.0,"flow":0.11}],"n":3376},{"cells":[{"p":5.5,"bar":6.0,"ci":[5.0,6.1],"incoming":9.0,"flow":0.87},{"p":50.6,"bar":51.0,"ci":[49.3,51.8],"incoming":72.0,"flow":7.96},{"p":36.2,"bar":36.0,"ci":[35.0,37.4],"incoming":15.0,"flow":5.7},{"p":7.7,"bar":8.0,"ci":[7.1,8.4],"incoming":3.0,"flow":1.21}],"n":6790},{"cells":[{"p":2.7,"bar":3.0,"ci":[2.5,3.0],"incoming":10.0,"flow":0.98},{"p":5.5,"bar":5.0,"ci":[5.1,5.9],"incoming":18.0,"flow":1.98},{"p":70.3,"bar":70.0,"ci":[69.5,71.0],"incoming":69.0,"flow":25.36},{"p":21.5,"bar":22.0,"ci":[20.9,22.2],"incoming":18.0,"flow":7.77}],"n":15433},{"cells":[{"p":1.4,"bar":1.0,"ci":[1.3,1.6],"incoming":6.0,"flow":0.58},{"p":1.7,"bar":2.0,"ci":[1.5,1.9],"incoming":6.0,"flow":0.69},{"p":13.5,"bar":13.0,"ci":[13.0,14.0],"incoming":15.0,"flow":5.43},{"p":83.3,"bar":83.0,"ci":[82.8,83.9],"incoming":79.0,"flow":33.54}],"n":17572}],"starts":[7.9,15.7,36.1,40.2],"ends":[9.5,11.0,36.8,42.6]},"20":{"total":14600,"rows":[{"cells":[{"p":53.9,"bar":54.0,"ci":[50.5,57.3],"incoming":63.0,"flow":3.78},{"p":34.8,"bar":35.0,"ci":[31.6,38.1],"incoming":4.0,"flow":2.44},{"p":7.8,"bar":8.0,"ci":[6.2,10.0],"incoming":2.0,"flow":0.55},{"p":3.4,"bar":3.0,"ci":[2.5,4.8],"incoming":3.0,"flow":0.24}],"n":1021},{"cells":[{"p":2.5,"bar":2.0,"ci":[2.2,2.8],"incoming":28.0,"flow":1.66},{"p":78.3,"bar":78.0,"ci":[77.4,79.2],"incoming":87.0,"flow":52.16},{"p":15.0,"bar":15.0,"ci":[14.3,15.8],"incoming":39.0,"flow":9.99},{"p":4.2,"bar":4.0,"ci":[3.8,4.7],"incoming":32.0,"flow":2.81}],"n":9713},{"cells":[{"p":1.8,"bar":2.0,"ci":[1.3,2.5],"incoming":6.0,"flow":0.35},{"p":15.2,"bar":15.0,"ci":[13.8,16.8],"incoming":5.0,"flow":2.91},{"p":73.4,"bar":73.0,"ci":[71.5,75.1],"incoming":55.0,"flow":13.98},{"p":9.5,"bar":10.0,"ci":[8.4,10.8],"incoming":21.0,"flow":1.82}],"n":2749},{"cells":[{"p":2.9,"bar":3.0,"ci":[2.0,4.2],"incoming":4.0,"flow":0.21},{"p":29.1,"bar":29.0,"ci":[26.2,32.1],"incoming":4.0,"flow":2.12},{"p":14.7,"bar":15.0,"ci":[12.6,17.1],"incoming":4.0,"flow":1.07},{"p":53.3,"bar":53.0,"ci":[50.1,56.5],"incoming":44.0,"flow":3.89}],"n":1117}],"starts":[7.0,66.6,19.1,7.3],"ends":[6.0,59.6,25.6,8.8]},"21":{"total":7212,"rows":[{"cells":[{"p":37.1,"bar":37.0,"ci":[32.2,42.4],"incoming":60.0,"flow":2.04},{"p":39.7,"bar":40.0,"ci":[34.6,45.1],"incoming":4.0,"flow":2.18},{"p":16.3,"bar":16.0,"ci":[12.5,20.9],"incoming":3.0,"flow":0.89},{"p":6.9,"bar":7.0,"ci":[4.8,9.9],"incoming":3.0,"flow":0.38}],"n":408},{"cells":[{"p":1.7,"bar":2.0,"ci":[1.3,2.1],"incoming":32.0,"flow":1.09},{"p":70.2,"bar":70.0,"ci":[68.8,71.6],"incoming":88.0,"flow":45.3},{"p":21.5,"bar":22.0,"ci":[20.3,22.8],"incoming":42.0,"flow":13.88},{"p":6.6,"bar":7.0,"ci":[5.9,7.4],"incoming":35.0,"flow":4.25}],"n":4669},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":10.9,"bar":11.0,"ci":[9.3,12.7],"incoming":5.0,"flow":2.44},{"p":77.4,"bar":77.0,"ci":[75.1,79.6],"incoming":52.0,"flow":17.31},{"p":11.1,"bar":11.0,"ci":[9.5,12.9],"incoming":20.0,"flow":2.48}],"n":1562},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":19.5,"bar":19.0,"ci":[16.2,23.2],"incoming":3.0,"flow":1.49},{"p":12.9,"bar":13.0,"ci":[10.3,16.1],"incoming":3.0,"flow":0.98},{"p":65.6,"bar":66.0,"ci":[61.3,69.7],"incoming":41.0,"flow":5.01}],"n":573}],"starts":[5.5,64.5,22.4,7.6],"ends":[3.4,51.4,33.1,12.1]},"22":{"total":7388,"rows":[{"cells":[{"p":64.5,"bar":64.0,"ci":[60.1,68.6],"incoming":64.0,"flow":5.48},{"p":31.7,"bar":32.0,"ci":[27.7,35.9],"incoming":4.0,"flow":2.7},{"p":2.6,"bar":3.0,"ci":[1.5,4.4],"incoming":1.0,"flow":0.22},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null}],"n":613},{"cells":[{"p":3.2,"bar":3.0,"ci":[2.8,3.8],"incoming":26.0,"flow":2.22},{"p":85.7,"bar":86.0,"ci":[84.6,86.7],"incoming":87.0,"flow":58.84},{"p":9.0,"bar":9.0,"ci":[8.2,9.9],"incoming":34.0,"flow":6.21},{"p":2.0,"bar":2.0,"ci":[1.7,2.5],"incoming":26.0,"flow":1.41}],"n":5044},{"cells":[{"p":3.5,"bar":4.0,"ci":[2.5,5.0],"incoming":7.0,"flow":0.56},{"p":21.2,"bar":21.0,"ci":[18.8,23.9],"incoming":5.0,"flow":3.36},{"p":67.8,"bar":68.0,"ci":[64.8,70.7],"incoming":59.0,"flow":10.75},{"p":7.4,"bar":7.0,"ci":[5.9,9.2],"incoming":21.0,"flow":1.18}],"n":1187},{"cells":[{"p":3.9,"bar":4.0,"ci":[2.5,6.0],"incoming":3.0,"flow":0.27},{"p":39.2,"bar":39.0,"ci":[34.8,43.9],"incoming":4.0,"flow":2.73},{"p":16.7,"bar":17.0,"ci":[13.6,20.3],"incoming":6.0,"flow":1.16},{"p":40.2,"bar":40.0,"ci":[35.7,44.8],"incoming":51.0,"flow":2.8}],"n":544}],"starts":[8.5,68.7,15.8,7.0],"ends":[8.5,67.6,18.3,5.5]},"30":{"total":3305,"rows":[{"cells":[{"p":46.6,"bar":47.0,"ci":[34.4,59.2],"incoming":50.0,"flow":0.94},{"p":28.3,"bar":28.0,"ci":[18.1,41.4],"incoming":3.0,"flow":0.57},{"p":21.3,"bar":21.0,"ci":[13.1,32.7],"incoming":1.0,"flow":0.43},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null}],"n":70},{"cells":[{"p":2.3,"bar":2.0,"ci":[1.4,3.7],"incoming":28.0,"flow":0.53},{"p":61.5,"bar":61.0,"ci":[57.7,65.1],"incoming":71.0,"flow":14.0},{"p":26.0,"bar":26.0,"ci":[22.8,29.5],"incoming":18.0,"flow":5.93},{"p":10.2,"bar":10.0,"ci":[8.1,12.8],"incoming":5.0,"flow":2.33}],"n":762},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":8.2,"bar":8.0,"ci":[6.4,10.4],"incoming":11.0,"flow":2.14},{"p":72.4,"bar":72.0,"ci":[69.1,75.5],"incoming":57.0,"flow":18.93},{"p":18.8,"bar":19.0,"ci":[16.2,21.8],"incoming":11.0,"flow":4.92}],"n":854},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":5.9,"bar":6.0,"ci":[4.7,7.3],"incoming":15.0,"flow":2.88},{"p":15.9,"bar":16.0,"ci":[14.1,17.8],"incoming":24.0,"flow":7.78},{"p":77.7,"bar":78.0,"ci":[75.5,79.8],"incoming":84.0,"flow":38.13}],"n":1619}],"starts":[2.0,22.8,26.1,49.1],"ends":[1.9,19.6,33.1,45.5]},"31":{"total":1504,"rows":[{"cells":[{"p":43.5,"bar":44.0,"ci":[28.3,60.0],"incoming":57.0,"flow":1.22},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null}],"n":41},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":52.7,"bar":53.0,"ci":[47.0,58.4],"incoming":68.0,"flow":11.95},{"p":30.1,"bar":30.0,"ci":[25.1,35.6],"incoming":21.0,"flow":6.82},{"p":14.8,"bar":15.0,"ci":[11.0,19.6],"incoming":7.0,"flow":3.36}],"n":343},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":7.9,"bar":8.0,"ci":[5.5,11.2],"incoming":12.0,"flow":2.12},{"p":70.1,"bar":70.0,"ci":[65.1,74.7],"incoming":58.0,"flow":18.87},{"p":21.8,"bar":22.0,"ci":[17.8,26.5],"incoming":12.0,"flow":5.87}],"n":402},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":5.6,"bar":6.0,"ci":[4.0,7.7],"incoming":15.0,"flow":2.66},{"p":12.4,"bar":12.0,"ci":[10.1,15.1],"incoming":18.0,"flow":5.88},{"p":81.4,"bar":81.0,"ci":[78.2,84.2],"incoming":80.0,"flow":38.76}],"n":718}],"starts":[2.8,22.7,26.9,47.6],"ends":[2.1,17.5,32.3,48.2]},"32":{"total":1801,"rows":[{"cells":[{"p":52.0,"bar":52.0,"ci":[33.1,70.3],"incoming":42.0,"flow":0.71},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null}],"n":29},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":68.7,"bar":69.0,"ci":[63.7,73.2],"incoming":73.0,"flow":15.71},{"p":22.7,"bar":23.0,"ci":[18.6,27.3],"incoming":15.0,"flow":5.18},{"p":6.4,"bar":6.0,"ci":[4.4,9.3],"incoming":3.0,"flow":1.47}],"n":419},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":8.5,"bar":8.0,"ci":[6.0,11.7],"incoming":10.0,"flow":2.16},{"p":74.4,"bar":74.0,"ci":[69.9,78.5],"incoming":56.0,"flow":18.97},{"p":16.2,"bar":16.0,"ci":[12.9,20.2],"incoming":10.0,"flow":4.13}],"n":452},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":6.1,"bar":6.0,"ci":[4.6,8.1],"incoming":14.0,"flow":3.07},{"p":18.6,"bar":19.0,"ci":[16.0,21.5],"incoming":28.0,"flow":9.36},{"p":74.8,"bar":75.0,"ci":[71.6,77.7],"incoming":87.0,"flow":37.61}],"n":901}],"starts":[1.4,22.9,25.5,50.3],"ends":[1.7,21.4,33.7,43.2]},"40":{"total":1835,"rows":[{"cells":[{"p":37.4,"bar":37.0,"ci":[28.9,46.7],"incoming":52.0,"flow":3.1},{"p":27.1,"bar":27.0,"ci":[20.1,35.3],"incoming":9.0,"flow":2.24},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":25.1,"bar":25.0,"ci":[17.7,34.4],"incoming":4.0,"flow":2.08}],"n":152},{"cells":[{"p":4.0,"bar":4.0,"ci":[2.8,5.7],"incoming":33.0,"flow":1.96},{"p":39.4,"bar":39.0,"ci":[36.0,43.0],"incoming":74.0,"flow":19.15},{"p":13.4,"bar":13.0,"ci":[11.2,16.1],"incoming":41.0,"flow":6.52},{"p":43.1,"bar":43.0,"ci":[39.6,46.7],"incoming":40.0,"flow":20.93}],"n":916},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":11.9,"bar":12.0,"ci":[8.5,16.3],"incoming":8.0,"flow":2.14},{"p":37.4,"bar":37.0,"ci":[31.6,43.5],"incoming":42.0,"flow":6.72},{"p":48.1,"bar":48.0,"ci":[42.0,54.3],"incoming":17.0,"flow":8.66}],"n":308},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":9.2,"bar":9.0,"ci":[6.7,12.5],"incoming":9.0,"flow":2.31},{"p":7.4,"bar":7.0,"ci":[5.2,10.5],"incoming":12.0,"flow":1.86},{"p":81.6,"bar":82.0,"ci":[77.4,85.1],"incoming":39.0,"flow":20.52}],"n":459}],"starts":[8.3,48.6,18.0,25.2],"ends":[6.0,25.8,16.0,52.2]},"41":{"total":955,"rows":[{"cells":[{"p":25.6,"bar":26.0,"ci":[16.1,38.2],"incoming":57.0,"flow":1.99},{"p":22.9,"bar":23.0,"ci":[14.4,34.5],"incoming":11.0,"flow":1.78},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":43.6,"bar":44.0,"ci":[30.7,57.4],"incoming":5.0,"flow":3.39}],"n":74},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":24.0,"bar":24.0,"ci":[19.9,28.6],"incoming":69.0,"flow":10.96},{"p":15.6,"bar":16.0,"ci":[12.1,19.7],"incoming":44.0,"flow":7.12},{"p":59.2,"bar":59.0,"ci":[54.0,64.2],"incoming":42.0,"flow":27.05}],"n":445},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":9.1,"bar":9.0,"ci":[5.5,14.6],"incoming":11.0,"flow":1.7},{"p":37.2,"bar":37.0,"ci":[29.8,45.2],"incoming":43.0,"flow":6.96},{"p":52.2,"bar":52.0,"ci":[44.2,60.1],"incoming":15.0,"flow":9.78}],"n":174},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":5.7,"bar":6.0,"ci":[3.4,9.4],"incoming":10.0,"flow":1.58},{"p":87.0,"bar":87.0,"ci":[81.9,90.8],"incoming":38.0,"flow":24.16}],"n":262}],"starts":[7.8,45.7,18.7,27.8],"ends":[3.5,15.8,16.3,64.4]},"42":{"total":880,"rows":[{"cells":[{"p":48.9,"bar":49.0,"ci":[36.3,61.7],"incoming":49.0,"flow":4.32},{"p":31.1,"bar":31.0,"ci":[21.0,43.4],"incoming":7.0,"flow":2.75},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null}],"n":78},{"cells":[{"p":6.7,"bar":7.0,"ci":[4.6,9.7],"incoming":40.0,"flow":3.47},{"p":54.6,"bar":55.0,"ci":[49.6,59.5],"incoming":76.0,"flow":28.24},{"p":11.3,"bar":11.0,"ci":[8.6,14.8],"incoming":38.0,"flow":5.86},{"p":27.4,"bar":27.0,"ci":[23.2,32.0],"incoming":37.0,"flow":14.15}],"n":471},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":15.3,"bar":15.0,"ci":[9.7,23.2],"incoming":7.0,"flow":2.62},{"p":37.6,"bar":38.0,"ci":[28.9,47.2],"incoming":41.0,"flow":6.46},{"p":43.2,"bar":43.0,"ci":[34.1,52.7],"incoming":19.0,"flow":7.42}],"n":134},{"cells":[{"p":null,"bar":null,"ci":null,"incoming":null,"flow":null},{"p":14.9,"bar":15.0,"ci":[10.3,21.1],"incoming":9.0,"flow":3.32},{"p":9.8,"bar":10.0,"ci":[6.0,15.5],"incoming":14.0,"flow":2.17},{"p":74.1,"bar":74.0,"ci":[66.8,80.3],"incoming":43.0,"flow":16.5}],"n":197}],"starts":[8.8,51.7,17.2,22.3],"ends":[8.7,36.9,15.6,38.7]}};
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const colors=['#337fbb','#dc3939','#9851a3','#419b50'];
+const fmt=n=>n.toLocaleString('en-US'), pct=(n,k=1)=>n==null?'-':n.toFixed(k)+'%';
+
+let sex=0, result=[],view;
+all('.segment button').forEach((b,i)=>b.onclick=()=>{sex=i;render()});
+$('#reset').onclick=()=>{sex=0;showCI=false;render()};
+function barMarkup(c,j){
+  const interval=showCI && c.ci;
+  const [lo,hi]=interval||[0,c.p||0];
+  const mark=interval?'<span class="whisker" style="bottom:'+lo+'%;height:'+(hi-lo)+'%"></span>':'';
+  const label='<b style="bottom:calc('+hi+'% + '+(interval?2:0)+'px)">'+pct(c.bar,0)+'</b>';
+  const category=english?names[j].replace(' religious','<br>religious'):names[j];
+  return '<div class="bar" style="background:'+colors[j]+';height:'+(c.p||0)+'%"></div>'+mark+label+'<em>'+category+'</em>';
+}
+let showCI=false;
+all('#ci button').forEach((button,i)=>button.onclick=()=>{showCI=Boolean(i);render()});
+let english=false, religion=1, names=[], note='';
+const choose=(he,en)=>english?en:he;
+const groups=()=>choose(['יהודים','מוסלמים','נוצרים','דרוזים'],['Jews','Muslims','Christians','Druze']);
+const sexes=()=>choose(['הכול','גברים','נשים'],['All','Men','Women']);
+const scales=()=>religion===1?
+  choose(['חרדי','דתי','מסורתי','חילוני'],['Haredi','Religious','Traditional','Secular']):
+  choose(['דתי מאוד','דתי','לא כל כך דתי','לא דתי'],['Very religious','Religious','Not very religious','Not religious']);
+const isJewish=()=>religion===1;
+function copy(){
+  document.documentElement.lang=english?'en':'he';
+  document.documentElement.dir=english?'ltr':'rtl';
+  $('#language').setAttribute('aria-label',choose('שפה','Language'));
+  all('#language button').forEach(b=>b.setAttribute('aria-pressed',b.lang===document.documentElement.lang));
+
+  document.title=$('h1').textContent=choose('מעברים בין מגזרים דתיים בישראל לפי הסקר החברתי','Religious transitions in Israel according to the Social Survey');
+  $('header p').innerHTML=choose('רמת הדתיות בבית בגיל 15 לעומת ההגדרה כיום · '+groups()[religion-1]+' בני <bdi dir="ltr">+20</bdi>',groups()[religion-1]+' aged 20+ · Religiosity at home at age 15 and personal religiosity today');
+  $('.total span').textContent=choose('סך משיבים:','Total respondents:');
+  $('#religion').setAttribute('aria-label',choose('דת','Religion'));
+  all('#religion button').forEach((b,i)=>{b.textContent=groups()[i];b.setAttribute('aria-pressed',religion===i+1)});
+  $('.control .label').textContent=choose('מין','Sex');
+  $('.segment').setAttribute('aria-label',choose('מין','Sex'));
+  all('.segment button').forEach((b,i)=>b.textContent=sexes()[i]);
+  $('#reset').textContent=choose('↺ איפוס','↺ Reset');
+  $('section h2').textContent=choose('מטריצת מעברים','Transition matrix');
+  $('#download').textContent=choose('הורדת CSV ↓','Download CSV ↓');
+  $('table').setAttribute('aria-label',choose('אחוזים משוקללים לפי הבית בגיל 15 והגדרה כיום','Weighted row percentages by home at 15 and current identity'));
+  note=choose('אחוזים לפי שורה','Row percentages');
+  $('section:nth-child(2) h2').textContent=choose('תרשים התפלגות','Distribution chart');
+
+  $('footer span').textContent=choose('מקור: אריאל קרלינסקי · נתונים: הסקר החברתי של הלשכה המרכזית לסטטיסטיקה','Ariel Karlinsky · Data from the Israel Central Bureau of Statistics, Social Survey');
+  $('summary').textContent=choose('מתודולוגיה','Methodology');
+  $('#ciLabel').textContent=choose('רווח סמך','Confidence interval');
+  $('#ci').setAttribute('aria-label',choose('רווח סמך של 95%','95% confidence interval'));
+  $('#surveyMethod').innerHTML=choose(
+    'הסקר החברתי של הלשכה המרכזית לסטטיסטיקה (הלמ״ס) הוא סקר שנתי הנערך בקרב מדגם מייצג של האוכלוסייה הבוגרת בישראל (בני <bdi dir="ltr">+20</bdi>). המשיבים נשאלים על דתם, על רמת הדתיות של הבית שבו גדלו כשהיו בני 15 ועל האופן שבו הם מגדירים את עצמם מבחינה דתית כיום. החישובים מבוססים על משקולות הדגימה (מקדמי הניפוח) של הלמ״ס. בשנים <bdi dir="ltr">2016–2013</bdi> לא נשאלה השאלה על דתיות הבית בגיל 15, ולכן שנים אלה אינן נכללות בחישובים.',
+    'The Israel Central Bureau of Statistics (CBS) conducts the annual Social Survey on a representative sample of adults aged 20 and over in Israel. Respondents are asked about their religion, the religiosity of their home when they were 15, and how they describe themselves religiously today. Estimates use the CBS survey weights (expansion factors). The survey omitted the question about the home at age 15 in 2013–2016, so those years are excluded.');
+  $('#scope').textContent=choose('הנתונים מוצגים במאוחד לכל שנות הסקר הנכללות ולכל הגילים. בחלק מהמעברים, בעיקר בחלוקה לפי מין, מספר המשיבים קטן ויש לפרש את האומדנים בזהירות.','All eligible survey years and ages are pooled. Some transitions are based on very few respondents, especially when split by sex. Interpret these estimates with caution.');
+  $('#suppression').textContent=choose(
+    'תאים שבהם פחות מ־15 משיבים (לפני משקול) מסומנים במקף (-). המעברים האלה אינם מוצגים בתרשים הזרימה. האחוזים מחושבים על בסיס כלל המשיבים בכל שורה, ולכן סכום האחוזים המוצגים עשוי להיות נמוך מ־100%.',
+    'Cells with fewer than 15 respondents (unweighted) are shown as a dash (-). These transitions are omitted from the flow diagram. Percentages use the full row total, so the displayed percentages may add up to less than 100%.');
+  names=scales();
+  $('thead').innerHTML='<tr><th aria-hidden="true"></th><th class="today" scope="colgroup" colspan="4">'+choose('היום','Today')+'</th></tr>'+
+    '<tr><th class="origin">'+choose('בית בגיל 15','Home at age 15')+'</th>'+names.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr>';
+}
+all('#language button').forEach(b=>b.onclick=()=>{
+  if(b.lang===document.documentElement.lang)return;
+  english=b.lang==='en';
+  render();
+});
+all('#religion button').forEach((b,i)=>b.onclick=()=>{religion=i+1;render()});
+function panelTitle(i){
+  if(!english)return 'גדלתי בבית '+names[i]+'. היום אני:';
+  const home=isJewish()?names[i]:['Very Religious','Religious','Not Very Religious','Nonreligious'][i];
+  return "I grew up in a "+home+" home. Today I'm:";
+}
+
+// Ribbons use a common weight scale across all rows. The matrix uses row percentages.
+function drawSankey(total){
+  $('#flowCard').hidden=!total;
+  if(!total){$('#flow').replaceChildren();return}
+  const origin=choose('בית בגיל 15','Home at age 15'), today=choose('הגדרה עצמית היום','Self-identification today');
+  $('#flowCard h2').textContent=choose('תרשים זרימה','Transition flows');
+  $('#flowHead').innerHTML='<b>'+origin+'</b><i aria-hidden="true">'+choose('←','→')+'</i><b>'+today+'</b>';
+  const weights=result.map(row=>row.cells.map(c=>c.flow??0));
+  const sum=a=>a.reduce((s,v)=>s+v,0);
+  const starts=weights.map(sum), ends=names.map((_,j)=>sum(weights.map(r=>r[j])));
+  // Keep full marginal shares, leaving gaps for omitted ribbons.
+  starts.forEach((w,i)=>starts[i]=Math.max(w,view.starts[i]));
+  ends.forEach((w,i)=>ends[i]=Math.max(w,view.ends[i]));
+  const base=Math.max(sum(starts),sum(ends)), height=408, gap=54, pad=30;
+  const unit=(height-2*pad-3*gap)/base;
+  function layout(totals){
+    let y=pad;
+    return totals.map(w=>{
+      const h=w*unit, node={y,h,offset:y};
+      y+=h+gap;
+      return node
+    });
+  }
+  const src=layout(starts),dst=layout(ends);
+  const labels=nodes=>'<div class="side">'+nodes.map((v,i)=>
+    '<button class="node" data-end="'+(nodes===src?'s':'t')+i+'" aria-pressed="false" aria-label="'+(nodes===src?origin:today)+' · '+names[i]+' '+pct((nodes===src?view.starts:view.ends)[i])+'" style="top:'+(v.y+v.h/2)+'px">'+names[i]+'<span>'+pct((nodes===src?view.starts:view.ends)[i])+'</span></button>'
+  ).join('')+'</div>';
+  const bars=(nodes,x)=>nodes.map(({y,h},i)=>
+    '<rect data-end="'+(nodes===src?'s':'t')+i+'" x="'+x+'" y="'+y+'" width="16" height="'+h+'" rx="2" fill="'+colors[i]+'"/>').join('');
+  let ribbons=[];
+  weights.forEach((row,i)=>row.forEach((w,j)=>{
+    if(!w)return;
+    const a=src[i].offset,b=dst[j].offset,h=w*unit;
+    src[i].offset+=h;dst[j].offset+=h;
+    const d='M16 '+a+' C455 '+a+' 545 '+b+' 984 '+b+' v'+h+
+      ' C545 '+(b+h)+' 455 '+(a+h)+' 16 '+(a+h)+' Z';
+    ribbons.push({w,html:'<path class="ribbon" data-mid="'+((a+b+h)/2)+'" data-key="'+i+j+'" tabindex="0" role="img" fill="'+colors[j]+'" d="'+d+'"/>'});
+  }));
+  // Paint thin paths last so their centers remain selectable.
+  const paths=ribbons.sort((a,b)=>b.w-a.w).map(r=>r.html).join('');
+  const mirror=english?'':'translate(1000 0) scale(-1 1)';
+  $('#flow').innerHTML=labels(src)+'<svg viewBox="0 0 1000 408" preserveAspectRatio="none" aria-label="'+origin+' · '+today+'"><g transform="'+mirror+'">'+paths+bars(src,0)+bars(dst,984)+'</g></svg>'+labels(dst);
+  $('#flowInfo').textContent=flowHint();
+}
+function flowHint(){
+  return choose('עברו על קטגוריה כדי להדגיש את כל המעברים שלה. לחיצה מקבעת את הבחירה ולחיצה נוספת מבטלת אותה.','Hover over a category to highlight its flows. Select it to keep the highlight, or select it again to clear.');
+}
+// Both cubic boundaries are symmetric in x, so halfway along the x axis
+// the centerline is the average of its two end heights.
+function showShares(item){
+  const incoming=item.end?.startsWith('t');
+  const active=all('.ribbon.active');
+  const cells=active.map(path=>{
+    const [i,j]=path.dataset.key.split('').map(Number);
+    return result[i].cells[j];
+  });
+  const digits=item.end?0:1;
+  const parts=[];
+  active.forEach((path,k)=>{
+    const cell=cells[k], percent=incoming?cell.incoming:item.end?cell.bar:cell.p;
+    const value=pct(percent,digits);
+    const tag=document.createElement('span');
+    tag.className='flowShare';
+    tag.style.top=path.dataset.mid+'px';
+    tag.dataset.share=path.dataset.key;
+    tag.textContent=value;
+    tag.setAttribute('aria-hidden','true');
+    $('#flow').appendChild(tag);
+    parts.push(names[+path.dataset.key[incoming?0:1]]+' '+value);
+  });
+  if(item.end){
+    const explanation=incoming?choose('התפלגות הבתים בגיל 15 בקרב קבוצה זו כיום','Homes at age 15 among this group today'):choose('התפלגות ההגדרות כיום בקרב מי שגדלו בבית כזה','Current identities among those raised in this type of home');
+    $('#flowInfo').textContent=item.text+' · '+(active.length?explanation:choose('אין מעברים להצגה בקבוצה זו','No publishable flows for this group'));
+    $('#flowInfo').setAttribute('aria-label',$('#flowInfo').textContent+' '+parts.join(', '));
+  }
+}
+let pinned=null;
+function highlight(item){
+  all('.flowShare').forEach(tag=>tag.remove());
+  $('#flowInfo').removeAttribute('aria-label');
+  all('.active').forEach(el=>el.classList.remove('active'));
+  all('button[data-end]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.end===pinned?.end));
+  $('#info').textContent=note;
+  $('#flowInfo').textContent=item?.text||flowHint();
+  if(!item)return;
+  if(item.end){
+    const start=item.end[0]==='s', i=item.end[1];
+    all('[data-end="'+item.end+'"]').forEach(el=>el.classList.add('active'));
+    all('[data-key]').filter(el=>el.dataset.key[start?0:1]===i).forEach(el=>el.classList.add('active'));
+  }else{
+    all('[data-key="'+item.key+'"]').forEach(el=>el.classList.add('active'));
+  }
+  showShares(item);
+}
+function bindHighlight(el,item){
+  el.onmouseenter=el.onfocus=()=>highlight(item);
+  el.onmouseleave=el.onblur=()=>highlight(pinned);
+  el.onclick=()=>{
+    pinned=pinned && pinned.end===item.end && pinned.key===item.key ? null : item;
+    highlight(pinned);
+  }
+}
+function clearHighlight(){
+  pinned=null;
+  highlight(null);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clearHighlight()});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-key],[data-end]'))clearHighlight()});
+function render(){
+  $('.panels').classList.toggle('show-ci',showCI);
+  all('#ci button').forEach((button,i)=>{
+    button.textContent=choose(['לא','כן'],['No','Yes'])[i];
+    button.setAttribute('aria-pressed',Boolean(i)===showCI);
+  });
+
+  pinned=null;
+  copy();
+  all('.segment button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sex));
+  view=data[String(religion)+sex];
+  result=view.rows;
+  const total=view.total;
+  $('#total').textContent=fmt(total);
+  $('#period').textContent=choose('2025–2017, 2012–2007','2007–2012, 2017–2025');
+  $('#info').textContent=note;
+  $('tbody').innerHTML=result.map(({cells,n},i)=>'<tr><th scope="row">'+names[i]+'<small>N = '+fmt(n)+'</small></th>'+cells.map(({p,ci},j)=>{
+    const bg=p===null?'#f3f5f8':'color-mix(in srgb,#223d57 '+(4+.94*p)+'%,white)';
+    return '<td tabindex="0" data-key="'+i+j+'" style="background:'+bg+';font-weight:'+(p>=30?700:400)+';color:'+(p>=56?'white':'#112743')+'">'+pct(p)+(showCI&&ci?'<span class="bounds" dir="ltr">['+ci.map(x=>x.toFixed(1)).join(', ')+']</span>':'')+'</td>'
+  }).join('')+'</tr>').join('');
+  $('#charts').innerHTML=result.map(({cells,n},i)=>'<div class="plot"><h3>'+panelTitle(i)+'</h3><div class="graph">'+
+    [0,25,50,75,100].map(v=>'<div class="tick" style="bottom:'+v+'%"><span>'+v+'%</span></div>').join('')+
+    cells.map((c,j)=>'<div class="slot" data-key="'+i+j+'">'+barMarkup(c,j)+'</div>').join('')+'</div></div>').join('');
+  drawSankey(total);
+  all('[data-key]').forEach(el=>{
+    const key=el.dataset.key,[i,j]=key.split('').map(Number),c=result[i].cells[j];
+    let text=choose('בית בגיל 15: ','Home at 15: ')+names[i]+choose(' · היום: ',' · Today: ')+names[j]+' · '+pct(c.p);
+    if(showCI && c.ci)text+=' · '+choose('רווח סמך 95%','95% CI')+' ['+c.ci.map(v=>pct(v)).join(', ')+']';
+    if(el.classList.contains('ribbon')){
+      el.setAttribute('aria-label',text);
+      const title=document.createElementNS('http://www.w3.org/2000/svg','title');
+      title.textContent=text;el.appendChild(title);
+    }else el.title=text;
+    bindHighlight(el,{key,text});
+  });
+  all('[data-end]').forEach(el=>{
+    const end=el.dataset.end;
+    const text=$('button[data-end="'+end+'"]').getAttribute('aria-label');
+    bindHighlight(el,{end,text});
+  })
+}
+$('#download').onclick=()=>{
+  const rows=[['religion','sex','relig_15','relig_current','row_n','weighted_percent']];
+  if(showCI)rows[0].push('ci95_low','ci95_high');
+  result.forEach((r,i)=>r.cells.forEach((c,j)=>rows.push([groups()[religion-1],sexes()[sex],names[i],names[j],r.n,c.p===null?'NA':c.p.toFixed(1),...(showCI?(c.ci||['NA','NA']):[])])));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='transitions_public.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();
+</script></html>
