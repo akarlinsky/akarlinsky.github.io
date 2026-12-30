@@ -51,3 +51,12 @@
   vertical-align: -0.12em;
   margin: 0 0.15em 0 0;
 }
+
+/* Keep the full media archive link beside the generated page heading. */
+.page__content h1 .media-show-all {
+  font-size: 0.45em;
+  font-weight: 400;
+  margin-left: 0.35em;
+  white-space: nowrap;
+  vertical-align: middle;
+}

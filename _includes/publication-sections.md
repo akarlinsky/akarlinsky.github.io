@@ -35,6 +35,8 @@
 
 -   Jonas Scholey, **Ariel Karlinsky**, Dmitry Kobak & Charles Tallack (2023). [Conflicting COVID-19 excess mortality estimates](https://doi.org/10.1016/S0140-6736(23)00116-2). *The Lancet*
 
+-   **Ariel Karlinsky** (2022). [Texas Winter Storm & Power-Crisis: Death Toll Excess Mortality Estimate](https://akarlinsky.github.io/files/Texas%20Excess%20Mortality%20Winter%20Storm.pdf). *Texas State Capitol Testimony Slides*
+
 -   **Ariel Karlinsky** (2021). [Ultra-Orthodox Men in Israel: Educational and Labor Market Outcomes From a Longitudinal Perspective](https://kohelet.org.il/wp-content/uploads/2021/03/KPF0119_EduEmpEarn_H_txt70.pdf). *Kohelet Working Paper 70* (Hebrew)
 
 -   **Ariel Karlinsky** (2021). [Earned Income Tax Credit in Israel: Recipents and Amounts in Adminstrative vs. Survey data](https://kohelet.org.il/wp-content/uploads/2021/03/%D7%9E%D7%A1-%D7%94%D7%9B%D7%A0%D7%A1%D7%94-%D7%A9%D7%9C%D7%99%D7%9C%D7%99-%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C.pdf). *Kohelet Policy Paper* (Hebrew)
